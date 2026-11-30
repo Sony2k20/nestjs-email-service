@@ -10,13 +10,14 @@
   "labels": ["dependencies"],
   "osvVulnerabilityAlerts": true,
   "lockFileMaintenance": {
-    "enabled": true
+    "enabled": true,
+    "automerge": true
   },
   "packageRules": [
     {
-      "description": "No automerge: every push to master releases a new image and deploys it, dev tooling included (docker-build.yml counts every non-feat commit as a patch)",
-      "matchPackageNames": ["*"],
-      "automerge": false
+      "description": "Automerge minor/patch once CI is green; majors stay a PR. Every merge releases a new image and deploys it, dev tooling included (docker-build.yml counts every non-feat commit as a patch)",
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "automerge": true
     },
     {
       "description": "Keep package.json ranges in sync with the installed versions",
