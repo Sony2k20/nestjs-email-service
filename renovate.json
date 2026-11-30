@@ -5,8 +5,8 @@
     ":semanticCommits",
     ":timezone(Europe/Berlin)"
   ],
-  "schedule": ["before 6am on monday"],
-  "minimumReleaseAge": "3 days",
+  "prConcurrentLimit": 20,
+  "prHourlyLimit": 0,
   "labels": ["dependencies"],
   "osvVulnerabilityAlerts": true,
   "lockFileMaintenance": {

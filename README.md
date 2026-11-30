@@ -85,6 +85,7 @@ name the commits (or the squash commit) accordingly.
 
 [Renovate](https://docs.renovatebot.com) (`renovate.json`) runs self-hosted as a
 CronJob in [gitops-deployments](https://github.com/Sony2k20/gitops-deployments).
-It opens PRs on Monday mornings for updates that are at least 3 days old.
-Nothing is merged automatically, since every merge to `master` deploys. NestJS
-majors are only opened after approval in the Dependency Dashboard issue.
+It opens PRs in the nightly run (03:00). Minor and patch updates and the weekly
+lock file maintenance are merged automatically once CI is green, and every
+merge to `master` releases and deploys. Majors stay a PR; NestJS majors are
+only opened after approval in the Dependency Dashboard issue.
